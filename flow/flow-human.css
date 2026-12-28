@@ -165,7 +165,7 @@
 .flow-human .wrap{width:min(88%,1460px)}
 .flow-human .navigation{height:82px}
 .az-brand{display:inline-flex;align-items:center;gap:18px;font:650 13px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--paper);white-space:nowrap}
-.az-brand span{font:37px/1 var(--display);letter-spacing:-.12em;color:var(--gold);padding-right:4px}
+
 .az-end{margin-top:52px}
 .flow-human .hero-band{grid-template-columns:37% 58%;gap:5%;margin:0;padding:clamp(64px,6.6vw,114px) 0;border-bottom:1px solid var(--line)}
 .flow-human main section h2,.flow-human .hero-title{font-family:var(--display);letter-spacing:-.055em;font-weight:400;line-height:1.04;text-wrap:balance}
@@ -197,7 +197,7 @@
 .flow-human .wrap{width:89%}
 .flow-human .navigation{height:68px}
 .az-brand{gap:10px;font-size:10px;letter-spacing:.14em}
-.az-brand span{font-size:30px}
+
 .flow-human .nav-download{padding:10px 12px;font-size:13px}
 .flow-human .hero-band{grid-template-columns:100%;gap:32px;padding:40px 0}
 .flow-human .hero-title{font-size:78px}
@@ -210,3 +210,6 @@
 .az-brand{font-size:9px;gap:6px;letter-spacing:.08em}
 .flow-human .nav-download{font-size:12px;padding:9px}
 }
+
+.az-brand{direction:ltr;gap:12px;white-space:nowrap}.az-brand img{display:block;width:42px;height:42px;border-radius:6px;flex:none}
+@media(max-width:760px){.az-brand{gap:8px}.az-brand img{width:32px;height:32px}}
