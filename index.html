@@ -1,410 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Absolute Zero — software da provare e scaricare."
-  />
-  <title>Absolute Zero</title>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absolute Zero — One Launcher e Flow</title>
+<meta name="description" content="Scopri One Launcher per Windows e Linux. Guarda come Flow organizza i turni, gestisce le assenze e trova sostituti per la tua squadra.">
+<link rel="canonical" href="https://www.mehdi-benkaouz.com/Absolutezero/">
+<meta name="theme-color" content="#350e19">
+<meta property="og:title" content="Absolute Zero — One Launcher e Flow">
+<meta property="og:description" content="Le app per la tua attività in un unico launcher. Scopri Flow per la gestione dei turni.">
+<meta property="og:image" content="https://www.mehdi-benkaouz.com/Absolutezero/flow/images/flow-reception-v2.webp">
+<link rel="icon" href="az.svg">
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
 </head>
-
 <body id="top">
-
-  <header class="site-header">
-
-    <a class="header-contact" href="#contact">
-      Contattaci
-    </a>
-
-    <a class="brand" href="#top" aria-label="Absolute Zero">
-      Absolute Zero
-    </a>
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Apri menu"
-      aria-expanded="false"
-      aria-controls="siteMenu"
-    >
-      <span></span>
-      <span></span>
-      <span class="menu-label">Menu</span>
-    </button>
-
-  </header>
-
-
-  <div
-    class="menu-overlay"
-    id="menuOverlay"
-    hidden
-  ></div>
-
-
-  <nav
-    class="menu-panel"
-    id="siteMenu"
-    aria-hidden="true"
-  >
-    <a href="#top">Home</a>
-    <a href="#software">Software</a>
-    <a href="#contact">Contatti</a>
-  </nav>
-
-
-  <main>
-
-    <!-- HERO -->
-
-    <section class="hero">
-
-      <div class="hero-editorial">
-
-        <div class="hero-editorial-copy">
-
-          <h1>
-            Software che risolve problemi reali.
-          </h1>
-
-          <p class="hero-subtitle">
-            Strumenti indipendenti per organizzare il lavoro, controllare
-            l’audio e rendere più semplici i flussi quotidiani.
-          </p>
-
-          <div class="hero-actions hero-editorial-actions">
-
-            <a
-              class="button button-dark"
-              href="#software"
-            >
-              Esplora i software
-            </a>
-
-            <a
-              class="button"
-              href="#contact"
-            >
-              Parlaci del tuo problema
-            </a>
-
-          </div>
-
-        </div>
-
-
-        <div
-          class="hero-software-list"
-          aria-label="Software disponibili"
-        >
-
-          <div class="hero-software-item">
-
-            <span>01</span>
-
-            <div>
-              <strong>Avelis</strong>
-              <p>
-                CRM e workspace per attività, prospect e processi.
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="hero-software-item">
-
-            <span>02</span>
-
-            <div>
-              <strong>PipeRoute</strong>
-              <p>
-                Routing audio visivo per flussi, dispositivi e connessioni.
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="hero-software-item">
-
-            <span>03</span>
-
-            <div>
-              <strong>Flow</strong>
-              <p>
-                Richieste, lavori e approvazioni. In un unico luogo.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- SOFTWARE -->
-
-    <section
-      class="software-section"
-      id="software"
-    >
-
-      <div class="section-head">
-        <h2>Software</h2>
-      </div>
-
-
-      <div class="software-grid">
-
-
-        <!-- AVELIS -->
-
-        <article class="software-card">
-
-          <video
-            class="software-media software-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            aria-label="Anteprima Avelis"
-          >
-            <source
-              src="assets/videos/avelis-card.mp4"
-              type="video/mp4"
-            />
-          </video>
-
-
-          <div class="software-copy">
-
-            <p class="software-index">
-              01
-            </p>
-
-            <h3>
-              Avelis
-            </h3>
-
-            <p>
-              CRM e workspace per prospect, clienti,
-              trattative e processi.
-            </p>
-
-
-            <div class="card-actions">
-
-              <a
-                class="text-link"
-                href="downloads/avelis.zip"
-                download
-              >
-                Scarica gratuitamente
-              </a>
-
-            </div>
-
-          </div>
-
-        </article>
-
-
-        <!-- PIPEROUTE -->
-
-        <article class="software-card">
-
-          <video
-            class="software-media software-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            aria-label="Anteprima PipeRoute"
-          >
-
-            <source
-              src="assets/videos/piperoute-hero.mp4"
-              type="video/mp4"
-            />
-
-          </video>
-
-
-          <div class="software-copy">
-
-            <p class="software-index">
-              02
-            </p>
-
-            <h3>
-              PipeRoute
-            </h3>
-
-            <p>
-              Routing audio visivo per controllare
-              flussi, dispositivi e connessioni.
-            </p>
-
-
-            <div class="card-actions">
-
-              <a
-                class="text-link"
-                href="downloads/piperoute.zip"
-                download
-              >
-                Scarica gratuitamente
-              </a>
-
-            </div>
-
-          </div>
-
-        </article>
-
-
-        <!-- FLOW -->
-
-        <article class="software-card">
-
-          <video
-  class="software-media software-video"
-  autoplay
-  muted
-  loop
-  playsinline
-  preload="metadata"
-  aria-label="Anteprima Flow"
->
-  <source
-    src="assets/videos/flow-presentazione-1080.mp4"
-    type="video/mp4"
-  />
-</video>
-
-
-          <div class="software-copy">
-
-            <p class="software-index">
-              03
-            </p>
-
-            <h3>
-              Flow
-            </h3>
-
-            <p>
-              Ogni richiesta, lavoro e approvazione
-              nel posto giusto.
-            </p>
-
-
-<div class="card-actions">
-
-  <a
-    class="text-link"
-    href="flow/"
-  >
-    Scarica ora
-  </a>
-
+<header>
+<div class="wrap bar">
+<a class="brand" href="#top"><span aria-hidden="true">AZ</span> Absolute Zero</a>
+<nav><a href="#launcher">One Launcher</a><a href="#flow">Flow</a><a href="#contact" data-t="contact">Contatti</a></nav>
+<label class="lang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+<select aria-label="Lingua / Language"><option value="it">IT</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="ar">عربي</option><option value="zh">中文</option><option value="ja">日本語</option></select></label>
+</div></header>
+<main>
+<section id="launcher">
+<div class="wrap hero">
+<div class="intro"><p class="kicker" data-t="system">Software per Windows e Linux</p>
+<h1 dir="ltr"><i>One</i> Launcher</h1>
+<p class="lead" data-t="lead">Turni, interventi, conti. Apri le app che usi ogni giorno e gestisci gli aggiornamenti da un unico posto.</p>
+<div class="actions"><a class="button light" href="#contact"><span data-t="request">Richiedi il launcher</span> <span aria-hidden="true">↘</span></a>
+<a class="line" href="#flow"><span data-t="discover">Scopri Flow</span> ↓</a></div>
 </div>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- CONTATTI -->
-
-    <section
-      class="contact-section"
-      id="contact"
-    >
-
-      <div class="contact-inner">
-
-        <h2>
-          Parlaci dei problemi della tua attività.
-        </h2>
-
-        <p>
-          Se non trovi ancora il software giusto,
-          scrivici cosa ti serve.
-        </p>
-
-
-        <form
-          id="contactForm"
-          class="contact-form"
-        >
-
-          <div class="form-grid">
-
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Nome"
-              required
-            />
-
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Email"
-              required
-            />
-
-          </div>
-
-
-          <textarea
-            id="message"
-            name="message"
-            rows="5"
-            placeholder="Raccontaci il problema"
-            required
-          ></textarea>
-
-
-          <div class="contact-actions">
-
-            <button
-              class="button button-dark"
-              type="submit"
-            >
-              Invia richiesta
-            </button>
-
-            <p id="formStatus"></p>
-
-          </div>
-
-        </form>
-
-      </div>
-
-    </section>
-
-  </main>
-
-</body>
-</html>
+<button class="machine" data-picture="launcher-az.png" aria-label="One Launcher" type="button">
+<span class="screen"><img src="launcher-az.png" alt="One Launcher" width="1250" height="840" fetchpriority="high"></span>
+<span class="base"></span><span class="zoom" aria-hidden="true">⤢</span></button>
+</div>
+</section>
+<section class="wrap flow" id="flow">
+<div class="feature">
+<button class="film" type="button"><img src="flow/images/flow-reception-v2.webp" alt="" width="1536" height="1024">
+<span class="filmAction"><span class="play" aria-hidden="true">▶</span><span data-t="watch">Guarda il video</span></span></button>
+<div class="story">
+<p class="kicker" data-t="shifts">Pianificazione dei turni</p>
+<h2>Flow</h2>
+<h3 data-t="headline">Chi copre il turno di domani?</h3>
+<p data-t="copy">Segna un’assenza e scopri chi può sostituire il collega. Flow tiene conto di disponibilità, riposi e regole del tuo team.</p>
+<div class="actions"><a class="button" href="flow/#opzioni-installazione"><span data-t="get">Installa Flow</span> <span aria-hidden="true">↗</span></a>
+<a class="line" href="flow/#liveWrap"><span data-t="demo">Prova nel browser</span> ↗</a></div>
+</div></div>
+<div class="gallery">
+<div class="choices"><h3 data-t="inside">Dentro Flow</h3>
+<button aria-pressed="true" data-t="week" data-file="01-planning">Turni della settimana</button>
+<button aria-pressed="false" data-t="overview" data-file="02-dashboard">Quadro generale</button>
+<button aria-pressed="false" data-t="rules" data-file="07-rules">Regole e riposi</button>
+<a class="line" href="flow/#prezzo"><span data-t="pricing">Prezzi e condizioni</span> ↗</a></div>
+<button class="shot" type="button" data-picture="flow/screenshots/01-planning.png"><img alt="Turni della settimana" width="1324" height="900" loading="lazy" src="flow/screenshots/01-planning.png"><span class="zoom" aria-hidden="true">⤢</span></button>
+</div>
+</section>
+<section id="contact"><div class="wrap contact">
+<div><p class="kicker">Absolute Zero</p><h2 data-t="title">Parliamone.</h2></div>
+<div><p data-t="availability">One Launcher è in preparazione per Windows e Linux. Scrivici per sapere quando sarà disponibile, anche su chiavetta USB.</p>
+<a class="button light" href="mailto:mehdi@mehdi-benkaouz.com?subject=One%20Launcher"><span data-t="email">Richiedi disponibilità</span> ↗</a>
+<a dir="ltr" class="address" href="mailto:mehdi@mehdi-benkaouz.com">mehdi@mehdi-benkaouz.com</a></div>
+</div></section>
+</main>
+<footer><div class="wrap bar"><span>© Absolute Zero · Mehdi Benkaouz</span><a href="#top"><span data-t="back">Torna su</span> ↑</a></div></footer>
+<dialog aria-label="Absolute Zero"><form method="dialog"><button class="close" aria-label="Chiudi">×</button></form>
+<img hidden alt=""><video hidden controls playsinline preload="none" poster="flow/screenshots/02-dashboard.png" aria-label="Flow"></video>
+<a class="fallback" href="assets/videos/flow-presentazione-1080.mp4" data-t="open" hidden>Apri il video ↗</a></dialog>
+</body></html>

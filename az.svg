@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256">
+<defs>
+<radialGradient id="smalto" cy="50%" r="62%"><stop stop-color="#1f232c"/><stop offset=".42" stop-color="#161a23"/><stop offset=".73" stop-color="#0b0f18"/><stop offset="1" stop-color="#070c15"/></radialGradient>
+<linearGradient id="cornice" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="242" y2="50"><stop offset="0" stop-color="#cb973f"/><stop offset="0.18" stop-color="#fae29f"/><stop offset="0.33" stop-color="#dca54f"/><stop offset="0.49" stop-color="#fffcc1"/><stop offset="0.61" stop-color="#f6cf73"/><stop offset="0.8" stop-color="#d69b49"/><stop offset="1" stop-color="#f8d375"/></linearGradient>
+<linearGradient id="metallo" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="40" y2="130"><stop offset="0" stop-color="#cb8831"/><stop offset="0.11" stop-color="#ffdf81"/><stop offset="0.2" stop-color="#fff0ae"/><stop offset="0.36" stop-color="#fcd77d"/><stop offset="0.63" stop-color="#e3ad56"/><stop offset="0.88" stop-color="#bf853a"/><stop offset="1" stop-color="#f7c463"/></linearGradient>
+<linearGradient id="filo" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="40" y2="130"><stop offset="0" stop-color="#fff6d2"/><stop offset="0.17" stop-color="#d7983a"/><stop offset="0.42" stop-color="#ffeb9c"/><stop offset="0.58" stop-color="#ffc472"/><stop offset="0.84" stop-color="#b87d2f"/><stop offset="1" stop-color="#ffdc8d"/></linearGradient>
+<g id="sigla" fill-rule="evenodd"><path transform="translate(61 72) scale(.79 .93) skewX(-12)" d="M-4 120V116Q8 115 15 98L54 -2H60L102 103Q107 116 118 116V120H68V116Q89 116 82 100L74 79H30L22 101Q16 116 35 116V120ZM33 72H71L52 22Z"/><path transform="translate(145 72) scale(.79 .93) skewX(-12)" d="M6 0H103V4L25 113H68Q95 113 101 85H106L100 120H-1V116L77 7H39Q13 7 9 32H4Z"/></g>
+</defs>
+<rect width="256" height="256" fill="url(#smalto)"/>
+<g fill="none" stroke-width="3.1"><rect x="15" y="17.5" width="226" height="226" stroke="#000" opacity=".56"/>
+<rect x="15" y="15" width="226" height="226" stroke="url(#cornice)"/></g>
+<g stroke-linejoin="round">
+<use xlink:href="#sigla" y="3" fill="#000" opacity=".65" stroke="#000" stroke-width="2"/>
+<use xlink:href="#sigla" y="1" fill="#844e16" stroke="#844e16" stroke-width="1"/>
+<use xlink:href="#sigla" fill="url(#metallo)" stroke="url(#filo)" stroke-width="1"/>
+</g>
+</svg>
