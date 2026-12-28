@@ -35,6 +35,12 @@ h1{font-size:min(8.35vw,139px);line-height:.9;margin:.22em 0 .26em -.04em;text-a
 .button.ghost span[aria-hidden]{color:var(--gold)}
 .button.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .button.ghost:hover span[aria-hidden]{color:#f8d48d}
+.linux-formats{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:13px;color:var(--muted)}
+.linux-formats a{padding:7px 0;border-bottom:1px solid var(--edge)}
+.linux-formats strong{color:var(--ink);font-size:14px;margin-right:4px}
+.linux-formats a:hover{border-color:var(--gold)}
+#linux-note{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:12px;max-width:52ch}
+#linux-note bdi{display:block;font-weight:600;margin-top:4px}
 #win-note{font-size:14px;line-height:1.5;color:var(--gold);margin-top:16px;max-width:52ch}
 .pack-note{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:16px;max-width:44ch}
 .pack-note .line{font-size:13.5px;margin-inline-start:6px}
