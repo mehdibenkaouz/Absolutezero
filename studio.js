@@ -1,25 +1,47 @@
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const dialog = $('dialog'), video = $('video'), photo = $('dialog img');
-const shot = $('.shot'), tabs = all('.choices button');
+const shot = $('.shot'), tabs = all('details'), stage = $('.stage');
 const texts = all('[data-t]');
 const translations = {
  it: texts.map(node => node.textContent),
- en: ['Contact','Software for Windows and Linux','Shifts, service calls, accounts. Open your everyday apps and manage updates in one place.','Request the launcher','Discover Flow','Watch the video','Shift planning','Who can cover tomorrow’s shift?','Record an absence and find a replacement. Flow checks availability, rest periods and your team’s rules.','Install Flow','Try in browser','Inside Flow','Weekly shifts','Overview','Rules and rest periods','Pricing and terms','Let’s talk.','One Launcher is being prepared for Windows and Linux. Ask us about availability, including USB installation.','Ask about availability','Back to top','Open video ↗'],
- fr: ['Contact','Logiciels pour Windows et Linux','Plannings, interventions, comptes. Ouvrez vos applications et gérez leurs mises à jour au même endroit.','Demander le lanceur','Découvrir Flow','Voir la vidéo','Gestion des horaires','Qui peut assurer le service de demain ?','Signalez une absence et trouvez un remplaçant. Flow tient compte des disponibilités, des temps de repos et des règles de votre équipe.','Installer Flow','Essayer en ligne','Dans Flow','Planning de la semaine','Vue d’ensemble','Règles et repos','Tarifs et conditions','Parlons-en.','One Launcher est en préparation pour Windows et Linux. Contactez-nous pour connaître sa disponibilité, y compris sur clé USB.','Nous contacter','Haut de page','Ouvrir la vidéo ↗'],
- es: ['Contacto','Software para Windows y Linux','Turnos, intervenciones, cuentas. Abre tus aplicaciones y gestiona las actualizaciones desde un solo lugar.','Solicitar el lanzador','Conoce Flow','Ver el vídeo','Planificación de turnos','¿Quién cubre el turno de mañana?','Registra una ausencia y busca un sustituto. Flow tiene en cuenta la disponibilidad, los descansos y las reglas de tu equipo.','Instalar Flow','Probar en línea','Dentro de Flow','Turnos de la semana','Vista general','Reglas y descansos','Precios y condiciones','Hablemos.','Estamos preparando One Launcher para Windows y Linux. Escríbenos para conocer la disponibilidad, también en memoria USB.','Consultar disponibilidad','Volver arriba','Abrir el vídeo ↗'],
- ar: ['تواصل معنا','برامج لنظامي Windows وLinux','المناوبات ومهام الصيانة والحسابات. افتح تطبيقاتك اليومية وأدر تحديثاتها من مكان واحد.','اطلب المشغّل','اكتشف Flow','شاهد الفيديو','تخطيط المناوبات','من يغطي مناوبة الغد؟','سجّل الغياب واعرف من يمكنه تغطية المناوبة. يراعي Flow أوقات التوفر والراحة وقواعد فريقك.','تثبيت Flow','جرّب في المتصفح','داخل Flow','مناوبات الأسبوع','نظرة عامة','القواعد وفترات الراحة','الأسعار والشروط','لنتحدث.','نعمل على تجهيز One Launcher لنظامي Windows وLinux. تواصل معنا لمعرفة موعد توفره وإمكانية تثبيته من ذاكرة USB.','استفسر عن التوفر','إلى الأعلى','افتح الفيديو ↗'],
- zh: ['联系我们','适用于 Windows 和 Linux','排班、现场服务、账目。在同一个地方打开日常应用并管理更新。','咨询启动器','了解 Flow','观看视频','班次安排','谁能顶替明天的班次？','登记缺勤，查看谁可以代班。Flow 会考虑员工的可用时间、休息时间和团队规则。','安装 Flow','在浏览器中体验','探索 Flow','每周排班','工作概览','规则和休息时间','价格和条款','联系我们','One Launcher 的 Windows 和 Linux 版本正在筹备中。请联系我们了解发布日期和 U 盘安装方式。','咨询上市时间','返回顶部','打开视频 ↗'],
- ja: ['お問い合わせ','Windows・Linux 対応ソフト','シフト、訪問作業、会計。毎日使うアプリの起動と更新を一か所で管理できます。','入手方法を確認','Flow を見る','動画を見る','シフト管理','明日のシフトを代われるのは誰？','欠勤を登録すると、代わりに入れる人が分かります。Flow は勤務可能な時間や休息時間、チームのルールを考慮します。','Flow をインストール','ブラウザで試す','Flow の画面','週間シフト','ダッシュボード','ルールと休息時間','料金と条件','ご相談ください','One Launcher は Windows と Linux 向けに準備中です。提供時期や USB メモリでの導入についてはお問い合わせください。','提供時期を問い合わせる','ページ上部へ','動画を開く ↗']
+ en: ['Apps','Contact','Coming to Windows and Linux','Choose the apps your business needs. One Launcher lets you install, open and update them in one window.','Explore apps','Availability','What do you need to do?','Plan shifts','Someone called in sick? Check who can cover the shift based on availability and rest periods.','Explore Flow and try the demo','Track a repair','Look up estimates, parts and service history for each item from check-in to collection.','Plan service calls','Review upcoming visits, log hours and materials and prepare a report for your customer.','Check payments','Compare XML invoices with CSV bank transactions to spot possible duplicate payments and missing refunds.','Flow · Weekly schedule with sample data','Video','More than one PC?','One Launcher is in development. For download or USB installation inquiries, tell Mehdi which apps and operating system you use.','Back to top','Open video ↗'],
+ de: ['Apps','Kontakt','Für Windows und Linux in Vorbereitung','Wählen Sie die passenden Apps für Ihren Betrieb. Mit One Launcher installieren, öffnen und aktualisieren Sie diese in einem Fenster.','Apps ansehen','Verfügbarkeit','Was möchten Sie erledigen?','Schichten planen','Jemand fällt aus? Sehen Sie nach, wer unter Berücksichtigung von Verfügbarkeit und Ruhezeiten einspringen kann.','Flow ansehen und Demo testen','Reparaturen verfolgen','Von der Annahme bis zur Abholung finden Sie für jedes Gerät den Kostenvoranschlag, die Ersatzteile und den Reparaturverlauf.','Einsätze planen','Prüfen Sie die Termine des Tages, erfassen Sie Arbeitszeit und Material und erstellen Sie den Einsatzbericht.','Zahlungen prüfen','Vergleichen Sie XML-Rechnungen und Bankumsätze im CSV-Format, um mögliche Doppelzahlungen und fehlende Erstattungen zu finden.','Flow · Wochenplan mit Beispieldaten','Video','Mehrere PCs?','One Launcher ist in Vorbereitung. Für Fragen zum Download oder zur USB-Installation schreiben Sie Mehdi, welche Apps und welches Betriebssystem Sie nutzen.','Nach oben','Video öffnen ↗'],
+ fr: ['Applications','Contact','En préparation pour Windows et Linux','Choisissez les applications utiles à votre activité. One Launcher permet de les installer, de les ouvrir et de les mettre à jour dans une seule fenêtre.','Voir les applications','Disponibilité','Que voulez-vous faire ?','Organiser les horaires','Un collègue est absent ? Trouvez un remplaçant selon les disponibilités et les temps de repos.','Découvrir Flow et essayer la démo','Suivre une réparation','Retrouvez le devis, les pièces et l’historique des réparations de chaque article, du dépôt au retrait.','Planifier les interventions','Consultez les visites du jour, notez les heures et les matériaux et préparez le rapport pour le client.','Vérifier les paiements','Comparez les factures XML aux relevés bancaires CSV pour détecter les éventuels doublons et remboursements manquants.','Flow · Planning hebdomadaire avec données fictives','Vidéo','Plusieurs PC ?','One Launcher est en préparation. Pour le téléchargement ou l’installation par clé USB, indiquez à Mehdi les applications souhaitées et votre système d’exploitation.','Haut de page','Ouvrir la vidéo ↗'],
+ es: ['Aplicaciones','Contacto','En preparación para Windows y Linux','Elige las aplicaciones que necesita tu negocio. One Launcher te permite instalarlas, abrirlas y actualizarlas desde una sola ventana.','Ver aplicaciones','Disponibilidad','¿Qué necesitas hacer?','Organizar turnos','¿Falta un compañero? Comprueba quién puede cubrir su turno según la disponibilidad y los descansos.','Descubre Flow y prueba la demo','Seguir una reparación','Consulta el presupuesto, los repuestos y el historial de cada artículo desde la entrega hasta la recogida.','Planificar visitas','Consulta las visitas del día, registra horas y materiales y prepara el informe para el cliente.','Verificar pagos','Compara facturas XML y movimientos bancarios CSV para detectar posibles pagos duplicados y reembolsos pendientes.','Flow · Plan semanal con datos de ejemplo','Vídeo','¿Varios equipos?','One Launcher está en preparación. Para consultas sobre la descarga o instalación por USB, indica a Mehdi qué aplicaciones te interesan y el sistema operativo que utilizas.','Volver arriba','Abrir el vídeo ↗'],
+ ar: ['التطبيقات','اتصل بنا','قريبًا على Windows وLinux','اختر التطبيقات التي تحتاج إليها في عملك. يتيح لك One Launcher تثبيتها وفتحها وتحديثها من نافذة واحدة.','استكشف التطبيقات','التوفر','ما المهمة التي تريد إنجازها؟','تنظيم المناوبات','غاب زميل؟ تحقق ممن يمكنه تغطية المناوبة حسب التوفر وفترات الراحة.','اكتشف Flow وجرّب العرض','متابعة الإصلاحات','راجع عرض السعر وقطع الغيار وسجل الإصلاحات لكل جهاز من الاستلام إلى التسليم.','تخطيط الزيارات','راجع زيارات اليوم وسجّل الساعات والمواد وأعدّ تقرير العميل.','مراجعة المدفوعات','قارن فواتير XML بالحركات المصرفية بصيغة CSV لرصد المدفوعات المكررة المحتملة والمبالغ التي لم تُسترد.','Flow · جدول أسبوعي ببيانات توضيحية','فيديو','هل تستخدم عدة أجهزة؟','يجري إعداد One Launcher. للاستفسار عن التنزيل أو التثبيت عبر USB، راسل مهدي مع ذكر التطبيقات المطلوبة ونظام التشغيل.','إلى الأعلى','افتح الفيديو ↗'],
+ zh: ['应用','联系我们','Windows 和 Linux 版本筹备中','选择适合您业务的应用。使用 One Launcher，在同一个窗口中安装、打开和更新这些应用。','浏览应用','上市信息','您需要完成什么工作？','安排班次','同事缺勤了？根据员工的可用时间和休息时间查看谁能代班。','了解 Flow 并试用演示版','跟进维修','从接收到取件，查看每件物品的报价、零件和维修记录。','安排上门服务','查看当天行程，记录工时和材料，并为客户准备服务报告。','核对付款','对比 XML 发票和 CSV 银行流水，查找可能重复的付款和未到账的退款。','Flow · 使用示例数据的周排班表','视频','需要在多台电脑上使用？','One Launcher 正在筹备中。如需了解下载或 U 盘安装方式，请发邮件告诉 Mehdi 您感兴趣的应用和操作系统。','返回顶部','打开视频 ↗'],
+ ja: ['アプリ','お問い合わせ','Windows・Linux 版を準備中','仕事に必要なアプリを選び、One Launcher の画面からインストール、起動、更新ができます。','アプリを見る','提供時期','どんな作業をしますか？','シフトを組む','急な欠勤があったら、勤務可能時間と休息時間から代わりに入れる人を確認できます。','Flow の詳細とデモを見る','修理の進捗を確認する','受付から引き渡しまで、品物ごとの見積もり、部品、修理履歴を確認できます。','訪問作業を計画する','当日の訪問予定を確認し、作業時間と材料を記録してお客様向けの報告書を作成します。','支払いを確認する','XML 請求書と CSV 銀行取引明細を照合し、二重払いや返金漏れの可能性を確認します。','Flow · サンプルデータで見る週間シフト','動画','複数のパソコンでご利用ですか？','One Launcher は準備中です。ダウンロードや USB メモリでの導入については、ご希望のアプリと OS を添えて Mehdi にご連絡ください。','ページ上部へ','動画を開く ↗']
 };
 const languages = $('select');
+const compact = matchMedia('(max-width:760px)');
+const files = ['turni','Workshop','Intervention','Recovery'];
+function show(tab) {
+  const idx = tabs.indexOf(tab);
+  if(idx<0) return;
+  const img = shot.querySelector('img');
+  img.alt = tab.querySelector('small').textContent;
+  img.width = idx ? 1140 : 1398;
+  img.height = idx ? 820 : 676;
+  const file=files[idx]+'.png';
+  if(shot.dataset.picture!==file) img.src = shot.dataset.picture = file;
+  $('[data-t="caption"]').textContent = idx ? img.alt+' · '+tab.querySelector('summary span').textContent : translations[languages.value][16];
+  $('.film').hidden = idx!==0;
+  const host = compact.matches ? tab : $('.gallery');
+  if(stage.parentElement!==host) host.append(stage);
+}
+const contactText = {
+  it:'Chiedi informazioni su %', en:'Ask about %', de:'Informationen zu % anfragen',
+  fr:'Se renseigner sur %', es:'Consultar sobre %', ar:'استفسر عن %', ja:'% について問い合わせる', zh:'咨询 %'
+};
 function translate(code) {
   if (!Object.hasOwn(translations, code)) code = 'it';
   document.documentElement.lang = languages.value = code;
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   texts.forEach((node,i) => {node.textContent = translations[code][i]});
-  $('.shot img').alt = tabs.find(t => t.getAttribute('aria-pressed') === 'true').textContent;
-  $('.close').ariaLabel = {it:'Chiudi',en:'Close',fr:'Fermer',es:'Cerrar',ar:'إغلاق',ja:'閉じる',zh:'关闭'}[code];
+  for(const a of all('.inquiry')) a.textContent = contactText[code].replace('%',a.closest('details').querySelector('small').textContent)+' ↗';
+  $('.close').ariaLabel = {it:'Chiudi',en:'Close',de:'Schließen',fr:'Fermer',es:'Cerrar',ar:'إغلاق',ja:'閉じる',zh:'关闭'}[code];
+  show($('details[open]'));
 }
 languages.onchange = () => {
   translate(languages.value);
@@ -28,11 +50,23 @@ languages.onchange = () => {
 let preference;
 try { preference = localStorage.getItem('az-locale') } catch {}
 translate(preference || navigator.language.split('-')[0]);
-for(const tab of tabs) tab.onclick = () => {
-  for(const item of tabs) item.setAttribute('aria-pressed',String(item === tab));
-  $('.shot img').alt = tab.textContent;
-  $('.shot img').src = shot.dataset.picture = 'flow/screenshots/'+tab.dataset.file+'.png';
+function activate(tab) {
+  tabs.forEach(item=>{item.open=item===tab});
+  show(tab);
+}
+for (const tab of tabs) tab.querySelector('summary').onclick = e=>{
+  e.preventDefault();
+  history.replaceState(null, "", "#"+tab.id);
+  activate(tab);
+  if(compact.matches) tab.scrollIntoView({block:'start'});
 };
+compact.addEventListener('change',()=>show($('details[open]')));
+function fromHash(){
+  const target = tabs.find(el=>'#'+el.id===location.hash);
+  if(target) { activate(target); target.scrollIntoView({block:"start",behavior:"instant"}); }
+}
+fromHash();
+window.addEventListener('hashchange',fromHash);
 for(const button of all('[data-picture]')) button.onclick = () => {
   photo.src = button.dataset.picture;
   photo.alt = button.querySelector('img').alt;
